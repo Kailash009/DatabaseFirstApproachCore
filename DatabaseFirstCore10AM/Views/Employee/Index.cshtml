@@ -1,0 +1,64 @@
+@model IEnumerable<DatabaseFirstCore10AM.Models.TblEmployee>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+@Html.Raw(TempData["insert"])
+@Html.Raw(TempData["update"])
+@Html.Raw(TempData["delete"])
+
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Age)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Mobileno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Post)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Salary)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Age)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Mobileno)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Post)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Salary)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Eid">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Eid">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Eid" onclick="return confirm('Are you sure you want to delete(Y/N)?');">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
